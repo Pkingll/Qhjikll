@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة قمر</title>
+  <style>
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      text-align: center;
+      padding: 50px;
+      color: white;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .question-box {
+      background: rgba(0,0,0,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    button {
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffdd57;
+      color: #000;
+    }
+    #result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>💫 لعبة قمر 💫</h1>
+
+  <div class="question-box" id="question">
+    اضغط "سؤال جديد" لبدء اللعبة
+  </div>
+
+  <button onclick="newQuestion()">سؤال جديد</button>
+  <button onclick="answer('نعم')">نعم ✅</button>
+  <button onclick="answer('لا')">لا ❌</button>
+
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      "هل تعتقد أن قمر تحبك؟",
+      "هل تثق قمر بك كثيرا؟",
+      "هل تعتقد أن قمر تشتاق إليك؟",
+      "هل قمر غاضبة منك الآن؟",
+      "هل تعتقد أن قمر تعتبرك صديق مميز؟",
+      "هل ستسامحك قمر لو أخطأت؟",
+      "هل قمر تفكر فيك الآن؟",
+      "هل قمر تتمنى رؤيتك قريبا؟"
+    ];
+
+    let currentQuestion = "";
+
+    function newQuestion() {
+      const randomIndex = Math.floor(Math.random() * questions.length);
+      currentQuestion = questions[randomIndex];
+      document.getElementById("question").innerText = currentQuestion;
+      document.getElementById("result").innerText = "";
+    }
+
+    function answer(choice) {
+      if (currentQuestion === "") {
+        alert("من فضلك اختر سؤال جديد أولا!");
+        return;
+      }
+      document.getElementById("result").innerText =
+        `إجابتك على السؤال "${currentQuestion}" هي: ${choice}`;
+    }
+  </script>
+</body>
+</html>
